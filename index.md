@@ -35,8 +35,10 @@ Plan trips together, keep a shared itinerary, and turn the trip into a photo jou
 
 {% assign sorted_posts = collections.post | sort: "date" | reverse %}
 {% for post in sorted_posts %}
+{% if post.fileSlug != "can-gptoss20b-create-a-bill-splitting-app" %}
 <article>
     <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
     <time>Created: {{ post.date | date: "%B %d, %Y" }}{% if post.data.last_modified_at %} • Updated: {{ post.data.last_modified_at | date: "%B %d, %Y at %H:%M" }}{% endif %}</time>
 </article>
+{% endif %}
 {% endfor %}

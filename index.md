@@ -3,23 +3,11 @@ layout: base.liquid
 title: Harshavardhan Lingampally
 ---
 
-I build AI agents and the platforms they run on. I write about what I learn building software and working with robots.
+I build AI agents and the platforms they run on. At Salesforce, I helped build AgentScript so developers can decide when an agent follows a rule and when it uses its judgment. I also worked on the Agent Primitives SDK for building agents and the managed runtime that runs their sessions.
 
-[Selected work](#selected-work) · [Live projects](#live-projects) · [Writing](#writing)
+Before that, I built distributed workflows for Salesforce Flow. My focus was getting scheduled work to run on time and making sure a failed workflow could pick up where it left off without repeating work that had already succeeded.
 
-<h2 id="selected-work">Selected work</h2>
-
-### AgentScript
-
-I helped build AgentScript at Salesforce. It lets developers define where an agent can use its judgment and where it has to follow explicit rules, including when it can call a tool.
-
-### Managed agents runtime
-
-I helped build the managed runtime that executes agent sessions, along with the Agent Primitives SDK developers use to assemble agents.
-
-### Workflow automation at scale
-
-Before working on agents, I built distributed workflow execution for Salesforce Flow. I worked on scheduled and asynchronous flows: how to dispatch work when it’s due, recover from failures, and keep retries from repeating work that already succeeded.
+[Live projects](#live-projects) · [Writing](#writing)
 
 <h2 id="live-projects">Live projects</h2>
 

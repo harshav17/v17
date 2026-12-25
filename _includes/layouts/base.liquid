@@ -3,66 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4a121b" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#350d14" media="(prefers-color-scheme: dark)">
     <title>{{ title }}</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; line-height: 1.6; max-width: 70ch; margin: 2rem auto; padding: 0 1rem; color: #333; }
-        h1, h2, h3 { color: #111; }
-        a { color: #007bff; text-decoration: none; }
-        hr { border: none; border-top: 1px solid #eee; margin: 2rem 0; }
-        article { margin-bottom: 2rem; padding-bottom: 0.5rem; border-bottom: 1px solid #eee; }
-        article:last-of-type { border-bottom: none; }
-        time { color: #666; font-size: 0.9em; }
-        
-        .image-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1rem;
-            margin: 2rem 0;
-        }
-        
-        .image-grid figure {
-            margin: 0;
-        }
-        
-        .image-grid img {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        
-        .image-grid figcaption {
-            margin-top: 0.5rem;
-            font-size: 0.9em;
-            color: #666;
-            text-align: center;
-        }
-
-        .site-header {
-            margin-bottom: 2rem;
-        }
-
-        .site-header a {
-            color: #111;
-            font-size: 1.5rem;
-            font-weight: 500;
-        }
-
-        .site-header a:hover {
-            color: #007bff;
-        }
-
-        .snapshot { max-width: 28rem; margin: 1.5rem 0; }
-        .snapshot img { display: block; box-sizing: border-box; width: 100%; height: auto; border: 1px solid #ddd; border-radius: 12px; }
-        .snapshot figcaption { margin-top: 0.5rem; font-size: 0.9em; color: #666; }
-    </style>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-    <header class="site-header">
-        <a href="/">Harshavardhan Lingampally</a>
-    </header>
+    {% if home %}
     <main>
         {{ content }}
     </main>
+    {% else %}
+    <header class="site-header">
+        <a href="/">Harshavardhan Lingampally</a>
+    </header>
+    <main class="post">
+        {{ content }}
+    </main>
+    {% endif %}
 </body>
 </html>

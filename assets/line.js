@@ -16,33 +16,53 @@
     const svg = [...document.querySelectorAll(".line")].find((el) => getComputedStyle(el).display !== "none");
     if (!svg) return;
     const path = svg.querySelector(".stroke");
-    const dot = svg.querySelector("circle");
+    const tip = svg.querySelector(".tip");
     const length = path.getTotalLength();
     const stopAt = Number(svg.dataset.stop); // top of the loop
+    const late = [...document.querySelectorAll("[data-at]")]; // appear once the line gets that far
 
     const draw = () => {
-        const tip = path.getPointAtLength(length * done);
+        const { x, y } = path.getPointAtLength(length * done);
         path.style.strokeDasharray = `${length * done} ${length}`;
-        dot.setAttribute("cx", tip.x);
-        dot.setAttribute("cy", tip.y);
-        dot.style.visibility = "visible";
+        tip.setAttribute("transform", `translate(${x} ${y})`);
+        tip.style.visibility = "visible";
+        for (const el of late) el.style.opacity = done >= Number(el.dataset.at) ? "" : 0;
+        return { x, y };
+    };
+
+    const spark = ({ x, y }) => {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        el.setAttribute("class", "spark");
+        el.setAttribute("cx", x);
+        el.setAttribute("cy", y);
+        el.setAttribute("r", 0.7 + Math.random());
+        svg.append(el);
+        const drift = `translate(${(Math.random() - 0.7) * 26}px, ${(Math.random() - 0.35) * 30}px)`;
+        el.animate([{ opacity: 0.9 }, { opacity: 0, transform: drift }], { duration: 700 + Math.random() * 700, easing: "ease-out" })
+            .onfinish = () => el.remove();
     };
 
     const finish = () => {
         path.style.strokeDasharray = "";
-        dot.style.visibility = "";
+        tip.style.visibility = "";
     };
 
     let last;
     let resumeAt = 0;
+    let sparkAt = 0;
     const step = (now) => {
         const elapsed = Math.min(now - (last ?? now), 50);
         last = now;
+        svg.classList.toggle("paused", now < resumeAt);
         if (now >= resumeAt) {
             const next = Math.min(done + (elapsed / 1000) * SPEED, 1);
             if (done < stopAt && next >= stopAt) resumeAt = now + STOP_FOR;
             done = next;
-            draw();
+            const point = draw();
+            if ("sparks" in svg.dataset && now >= sparkAt) {
+                spark(point);
+                sparkAt = now + 70;
+            }
         }
         if (done < 1) requestAnimationFrame(step);
         else { save(1); finish(); }

@@ -25,13 +25,17 @@ pre { overflow-x: auto; }
 time, figcaption { color: var(--muted); font-size: 1.0625rem; }
 
 /* Front page */
-.hero { background: var(--hero); color: var(--hero-ink); overflow: hidden; }
+.hero { position: relative; background: var(--hero); color: var(--hero-ink); overflow: hidden; }
 .hero-text { padding: clamp(2.5rem, 7vw, 5.5rem) var(--gutter) 0; }
 .hero h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); letter-spacing: -0.015em; margin: 0 0 1.75rem; }
 .hero p { max-width: 38em; margin: 0 0 1rem; }
-.hero a { color: inherit; text-decoration-color: var(--accent); display: inline-block; padding: 0.4rem 0; }
+.hero a { position: relative; z-index: 1; color: inherit; text-decoration-color: var(--accent); display: inline-block; padding: 0.4rem 0; }
 .line { display: block; width: 100%; height: auto; margin-top: 0.5rem; fill: none; stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.line circle { fill: var(--tip); stroke: none; visibility: hidden; }
+.line .tip { visibility: hidden; }
+.line .tip circle, .spark { fill: var(--tip); stroke: none; }
+.line .tip .glow { fill: url(#glow); transition: opacity 0.4s; }
+.line.paused .glow { opacity: 0.15; }
+[data-at] { transition: opacity 1.8s; }
 .line-phone { display: none; }
 
 .band { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }

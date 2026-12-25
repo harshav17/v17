@@ -21,4 +21,19 @@
         --button-hover: #82232f;
         --button-ink: #f3eadb;
     }
+    /* The night sky over Mount Fuji: Leo, with each star where it really is. */
+    .sky { position: absolute; top: 5.5rem; right: max(3vw, calc((100vw - 76rem) / 2)); width: min(24vw, 21rem); fill: var(--hero-ink); }
+    .figure { fill: none; stroke: var(--line); stroke-width: 1; opacity: 0; transition: opacity 1.2s; }
+    .sky:hover .figure { opacity: 0.45; }
+    @media (prefers-reduced-motion: no-preference) {
+        .twinkle { animation: twinkle 6s ease-in-out infinite; }
+        @keyframes twinkle { 50% { opacity: 0.35; } }
+    }
+    /* No room beside the bio: the stars move down, to the right of the links. */
+    @media (max-width: 1199px) {
+        .sky { top: auto; right: 5vw; bottom: calc(16vw + 0.25rem); width: 11rem; }
+        .sky circle { stroke: var(--hero-ink); stroke-width: 1.5; }
+        .line { margin-top: 2rem; }
+    }
+    @media (max-width: 700px) { .sky { bottom: calc(29vw + 0.5rem); width: 8rem; } }
 </style>

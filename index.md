@@ -17,7 +17,7 @@ Before that, I built distributed workflows for Salesforce Flow. I worked on long
 
 </div>
 {% assign look_line = "looks/" | append: look | append: "/line" %}{% include look_line %}
-<script src="/assets/line.js"></script>
+<script src="{{ '/assets/line.js' | versioned }}"></script>
 </div>
 
 <section class="band">
@@ -44,11 +44,11 @@ Travel Days is an AI-first app that helps you build and relive your trips. Plan 
     </div>
     <div class="slides" tabindex="0" role="group" aria-label="Pictures">
         <figure class="snapshot">
-            <img src="/assets/images/travel-days/plan-a-trip.webp" width="960" height="2062" alt="Example chat with Claude. Asked for a week in Japan, Claude saves a trip in Travel Days: Kyoto, then a night at Lake Kawaguchi, then Tokyo. Asked to slow down in Kyoto, it adds a third day there and moves the later stops.">
+            <img src="{{ '/assets/images/travel-days/plan-a-trip.webp' | versioned }}" width="960" height="2062" alt="Example chat with Claude. Asked for a week in Japan, Claude saves a trip in Travel Days: Kyoto, then a night at Lake Kawaguchi, then Tokyo. Asked to slow down in Kyoto, it adds a third day there and moves the later stops.">
             <figcaption>Planning an example trip with Claude.</figcaption>
         </figure>
         <figure class="snapshot">
-            <img src="/assets/images/travel-days/trip-so-far.webp" width="960" height="2062" alt="Example chat with Claude. Asked “Show me our Japan trip so far,” Claude answers with the Travel Days trip card: Autumn in Japan, November 14 to 20, with photos from three visited stops, Kiyomizu-dera, Lake Kawaguchi, and Shibuya Crossing.">
+            <img src="{{ '/assets/images/travel-days/trip-so-far.webp' | versioned }}" width="960" height="2062" alt="Example chat with Claude. Asked “Show me our Japan trip so far,” Claude answers with the Travel Days trip card: Autumn in Japan, November 14 to 20, with photos from three visited stops, Kiyomizu-dera, Lake Kawaguchi, and Shibuya Crossing.">
             <figcaption>Looking back at an example trip with Claude.</figcaption>
         </figure>
     </div>
@@ -70,4 +70,4 @@ Travel Days is an AI-first app that helps you build and relive your trips. Plan 
 </ul>
 </section>
 
-<script src="/assets/carousel.js"></script>
+<script src="{{ '/assets/carousel.js' | versioned }}"></script>

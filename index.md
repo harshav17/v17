@@ -35,10 +35,24 @@ Travel Days is an AI-first app that helps you build and relive your trips. Plan 
 
 </div>
 
-<figure class="snapshot">
-    <img src="/assets/images/travel-days/planning-in-claude.webp" width="960" height="1584" alt="Example chat with Claude. Asked for a week in Japan, Claude saves a trip in Travel Days: Kyoto, then a night at Lake Kawaguchi, then Tokyo. Asked to slow down in Kyoto, it adds a third day there and moves the later stops.">
-    <figcaption>Planning an example trip with Claude.</figcaption>
-</figure>
+<section class="carousel" aria-label="Travel Days in Claude">
+    <div class="carousel-controls" hidden>
+        <button type="button" data-slide>Plan a trip</button>
+        <button type="button" data-slide>See it so far</button>
+        <button type="button" class="step" data-step="-1" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="step" data-step="1" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="slides" tabindex="0" role="group" aria-label="Pictures">
+        <figure class="snapshot">
+            <img src="/assets/images/travel-days/plan-a-trip.webp" width="960" height="2062" alt="Example chat with Claude. Asked for a week in Japan, Claude saves a trip in Travel Days: Kyoto, then a night at Lake Kawaguchi, then Tokyo. Asked to slow down in Kyoto, it adds a third day there and moves the later stops.">
+            <figcaption>Planning an example trip with Claude.</figcaption>
+        </figure>
+        <figure class="snapshot">
+            <img src="/assets/images/travel-days/trip-so-far.webp" width="960" height="2062" alt="Example chat with Claude. Asked “Show me our Japan trip so far,” Claude answers with the Travel Days trip card: Autumn in Japan, November 14 to 20, with photos from three visited stops, Kiyomizu-dera, Lake Kawaguchi, and Shibuya Crossing.">
+            <figcaption>Looking back at an example trip with Claude.</figcaption>
+        </figure>
+    </div>
+</section>
 </div>
 </section>
 
@@ -55,3 +69,5 @@ Travel Days is an AI-first app that helps you build and relive your trips. Plan 
 {%- endfor %}
 </ul>
 </section>
+
+<script src="/assets/carousel.js"></script>

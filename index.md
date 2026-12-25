@@ -13,9 +13,30 @@ Before that, I built distributed workflows for Salesforce Flow. My focus was get
 
 ### Travel Days
 
-Plan trips together, keep a shared itinerary, and turn the trip into a photo journal. The website is live; trip access is by invitation.
+Travel Days is a Claude plugin for planning trips. Tell Claude where you're going, and it keeps your days, stops, stays, and transit in one itinerary. It's free with a Google account.
 
-[Open Travel Days](https://travel.v17.in)
+[Add to Claude](https://claude.ai/directory/connectors/travel-days)
+
+<div class="chat" role="group" aria-label="Example: planning a trip in Claude">
+    <div class="chat-you"><strong>You</strong><p>Start a Travel Days trip to Japan, November 14 to 20. I want temples, Mount Fuji, and one night in Tokyo.</p></div>
+    <div><strong>Claude</strong><p>Your trip is ready. Here’s a start:</p>
+        <ul>
+            <li><strong>Nov 14</strong> Kiyomizu-dera, before sunset</li>
+            <li><strong>Nov 16</strong> Lake Kawaguchi, for Mount Fuji</li>
+            <li><strong>Nov 18</strong> Shibuya Crossing, after dark</li>
+        </ul>
+        <p>Only you can see it. Want me to fill in the days between?</p></div>
+</div>
+
+Later, ask to see the trip so far, and Claude shows it as a card with your photos.
+
+<div class="chat" role="group" aria-label="Example: looking at a trip in Claude">
+    <div class="chat-you"><strong>You</strong><p>Show me my Japan trip so far.</p></div>
+    <div><strong>Claude</strong>
+        <img src="/assets/images/travel-days/recap-card.webp" width="800" height="1488" loading="lazy" alt="Travel Days trip card in Claude: Autumn in Japan, November 14 to 20, with three visited stops and their photos, Kiyomizu-dera, Lake Kawaguchi, and Shibuya Crossing"></div>
+</div>
+
+<small>Example trip.</small>
 
 ---
 

@@ -16,7 +16,8 @@ Before that, I built distributed workflows for Salesforce Flow. I worked on long
 [Live projects](#live-projects) · [Writing](#writing)
 
 </div>
-{% include "line" %}
+{% assign look_line = "looks/" | append: look | append: "/line" %}{% include look_line %}
+<script src="/assets/line.js"></script>
 </div>
 
 <section class="band">

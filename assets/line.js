@@ -2,7 +2,7 @@
 // it stops partway, then picks up where it left off. Progress is saved, so a
 // reload mid-draw resumes from the same spot, and a finished line isn't redrawn.
 (() => {
-    const KEY = "v17-line";
+    const KEY = `v17-line-${document.documentElement.dataset.look}`;
     const SPEED = 0.2; // share of the line per second
     const STOP_FOR = 1100; // ms
 
@@ -15,7 +15,7 @@
     // The wide or the phone drawing, whichever is showing.
     const svg = [...document.querySelectorAll(".line")].find((el) => getComputedStyle(el).display !== "none");
     if (!svg) return;
-    const path = svg.querySelector("path");
+    const path = svg.querySelector(".stroke");
     const dot = svg.querySelector("circle");
     const length = path.getTotalLength();
     const stopAt = Number(svg.dataset.stop); // top of the loop

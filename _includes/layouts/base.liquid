@@ -1,13 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="{{ look }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#4a121b" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#350d14" media="(prefers-color-scheme: dark)">
     <title>{{ title }}</title>
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="/assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+    {% assign look_head = "looks/" | append: look | append: "/head" %}{% include look_head %}
     <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>

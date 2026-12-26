@@ -1,10 +1,21 @@
 # Looks
 
-Each folder here is one look for the whole site. The live one is named in `_data/look.js`.
+Each folder here is one look for the whole site. `_data/looks.js` lists the ones that take turns, one day each, by the visitor's own calendar.
+
+To hold one look for everyone, set `pinned` in that file to its name. Empty it to go back to taking turns. A pinned look doesn't have to be in the rotation, so a look for an event can wait here until it's wanted.
+
+To see a look on any day, only for yourself, add `?look=` and its name to the address.
 
 A look has two files:
 
-- `head.liquid`: browser colors, favicon, typeface, and the color values that `assets/site.css` uses. Set every value that the other looks set.
-- `line.liquid`: the drawing under the bio, as one wide and one phone SVG. The `<path>` is drawn from start to end and must be a single stroke. `data-stop` is how far along it pauses, from 0 to 1. The `.tip` group rides the end of the line while it draws, and `data-sparks` on the SVG makes it shed sparks. An element anywhere on the page with `data-at` fades in once the line has got that far. Anything else in the SVG stays still. Leave no blank lines in this file, because Markdown would break it up.
+- `head.liquid`: browser colors, favicon, typeface, and the color values that `assets/site.css` uses. Set every value that the other looks set. `site.css` loads after this file, so to change one of its rules, start yours with `[data-look="name"]`.
+- `drawing.liquid`: the drawing under the bio, as one wide (`line-wide`) and one phone (`line-phone`) SVG. Draw it finished: that's what people see if they've asked for less motion. Leave no blank lines in this file, because Markdown would break it up.
 
-A look changes colors, type and the drawing. It doesn't change the words.
+A look changes colors, type, the drawing and how it moves. It doesn't change the words.
+
+## How the drawings move
+
+- `assets/line.js` (burgundy, new-year) draws one line. The `<path>` is drawn from start to end and must be a single stroke. `data-stop` is how far along it pauses, from 0 to 1. The `.tip` group rides the end of the line while it draws, and `data-sparks` on the SVG makes it shed sparks. An element anywhere on the page with `data-at` fades in once the line has got that far. Anything else in the SVG stays still.
+- `assets/steps.js` (ink) hops a `.ball` across every `.step`, missing one and trying again. `data-arc` is how high it hops.
+
+Each script does nothing when its drawing isn't on the page.

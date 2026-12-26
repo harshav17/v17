@@ -1,10 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-look="{{ look }}">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }}</title>
-    {% assign look_head = "looks/" | append: look | append: "/head" %}{% include look_head %}
+    {%- for name in looks.all %}
+    {% assign look_head = "looks/" | append: name | append: "/head" -%}
+    <template id="{{ name }}-head">{% include look_head %}</template>
+    {%- endfor %}
+    <script>
+        // The looks are all in the page. Choose one before anything shows: the look named in the
+        // address, or the pinned one, or whichever has its turn today by the visitor's calendar.
+        const looks = {{ looks.today | json }};
+        const asked = new URLSearchParams(location.search).get("look");
+        const now = new Date();
+        const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+        const look = document.getElementById(`${asked}-head`) ? asked : looks[day % looks.length];
+        const useLook = (part) => document.currentScript.before(document.getElementById(`${look}-${part}`).content.cloneNode(true));
+        document.documentElement.dataset.look = look;
+        useLook("head");
+    </script>
+    {%- assign look_head = "looks/" | append: looks.today[0] | append: "/head" %}
+    <noscript>{% include look_head %}</noscript>
     <link rel="stylesheet" href="{{ '/assets/site.css' | versioned }}">
 </head>
 <body>

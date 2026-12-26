@@ -2,7 +2,7 @@
 
 Each folder here is one look for the whole site. `_data/looks.js` lists the ones that take turns, one day each, by the visitor's own calendar.
 
-To hold one look for everyone, set `pinned` in that file to its name. Empty it to go back to taking turns. A pinned look doesn't have to be in the rotation, so a look for an event can wait here until it's wanted.
+To hold one look for everyone, set `pinned` in that file to its name, and `until` to its last day. After that day the looks take turns again. With no `until`, it stays until you empty `pinned`. A pinned look doesn't have to be in the rotation, so a look for an event can wait here until it's wanted.
 
 To see a look on any day, only for yourself, add `?look=` and its name to the address.
 

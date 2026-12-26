@@ -11,16 +11,18 @@
     <script>
         // The looks are all in the page. Choose one before anything shows: the look named in the
         // address, or the pinned one, or whichever has its turn today by the visitor's calendar.
-        const looks = {{ looks.today | json }};
+        const pin = {{ looks.pin | json }};
+        const rotation = {{ looks.rotation | json }};
         const asked = new URLSearchParams(location.search).get("look");
         const now = new Date();
-        const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
-        const look = document.getElementById(`${asked}-head`) ? asked : looks[day % looks.length];
+        const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+        const pinned = pin.look && (!pin.until || today.toISOString().slice(0, 10) <= pin.until);
+        const look = document.getElementById(`${asked}-head`) ? asked : pinned ? pin.look : rotation[today / 86400000 % rotation.length];
         const useLook = (part) => document.currentScript.before(document.getElementById(`${look}-${part}`).content.cloneNode(true));
         document.documentElement.dataset.look = look;
         useLook("head");
     </script>
-    {%- assign look_head = "looks/" | append: looks.today[0] | append: "/head" %}
+    {%- assign look_head = "looks/" | append: looks.fallback | append: "/head" %}
     <noscript>{% include look_head %}</noscript>
     <link rel="stylesheet" href="{{ '/assets/site.css' | versioned }}">
 </head>

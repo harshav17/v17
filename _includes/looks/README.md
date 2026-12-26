@@ -15,7 +15,8 @@ A look changes colors, type, the drawing and how it moves. It doesn't change the
 
 ## How the drawings move
 
-- `assets/line.js` (burgundy, new-year) draws one line. The `<path>` is drawn from start to end and must be a single stroke. `data-stop` is how far along it pauses, from 0 to 1. The `.tip` group rides the end of the line while it draws, and `data-sparks` on the SVG makes it shed sparks. An element anywhere on the page with `data-at` fades in once the line has got that far. Anything else in the SVG stays still.
+- `assets/line.js` (harry-potter, new-year) draws one line. The `<path>` is drawn from start to end and must be a single stroke. `data-stop` is how far along it pauses, from 0 to 1. The `.tip` group rides the end of the line while it draws, and `data-sparks` on the SVG makes it shed sparks. An element anywhere on the page with `data-at` fades in once the line has got that far. Anything else in the SVG stays still.
 - `assets/steps.js` (ink) hops a `.ball` across every `.step`, missing one and trying again. `data-arc` is how high it hops.
+- `assets/harry-potter.js` flies the `.snitch` around the `.sky`, away from the pointer, until it lands on the line's `data-perch` point. It also walks the footprints above Writing.
 
 Each script does nothing when its drawing isn't on the page.

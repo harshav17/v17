@@ -3,7 +3,7 @@
 const pinned = "";
 
 // Otherwise these take turns, one day each, in this order.
-const rotation = ["burgundy", "ink"];
+const rotation = ["harry-potter", "ink"];
 
 // To try a pin without changing this file: LOOK=new-year npm start
 const pin = process.env.LOOK || pinned;

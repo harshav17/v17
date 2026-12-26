@@ -25,6 +25,7 @@ Before that, I built distributed workflows for Salesforce Flow. I worked on long
 <noscript>{% include look_drawing %}</noscript>
 <script src="{{ '/assets/line.js' | versioned }}"></script>
 <script src="{{ '/assets/steps.js' | versioned }}"></script>
+<script src="{{ '/assets/harry-potter.js' | versioned }}" defer></script>
 </div>
 
 <section class="band">

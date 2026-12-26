@@ -16,8 +16,15 @@ Before that, I built distributed workflows for Salesforce Flow. I worked on long
 [Live projects](#live-projects) · [Writing](#writing)
 
 </div>
-{% assign look_line = "looks/" | append: look | append: "/line" %}{% include look_line %}
+{%- for name in looks.all %}
+{% assign look_drawing = "looks/" | append: name | append: "/drawing" -%}
+<template id="{{ name }}-drawing">{% include look_drawing %}</template>
+{%- endfor %}
+<script>useLook("drawing")</script>
+{%- assign look_drawing = "looks/" | append: looks.today[0] | append: "/drawing" %}
+<noscript>{% include look_drawing %}</noscript>
 <script src="{{ '/assets/line.js' | versioned }}"></script>
+<script src="{{ '/assets/steps.js' | versioned }}"></script>
 </div>
 
 <section class="band">

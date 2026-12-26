@@ -1,0 +1,41 @@
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff'/%3E%3Cpath d='M4 25H12M12 19H20M20 13H28' stroke='%23000' stroke-width='2.4'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+    @font-face { font-family: "Instrument Sans"; src: url("/assets/fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+    /* White and black. Blue means a link, and nothing else is blue. */
+    :root {
+        --font: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+        --text-size: 1.125rem;
+        --paper: light-dark(#ffffff, #000000);
+        --ink: light-dark(#000000, #ffffff);
+        --muted: light-dark(#5c5c5c, #a3a3a3);
+        --rule: light-dark(#e2e2e2, #2e2e2e);
+        --link: light-dark(#0b4fd6, #8ab4ff);
+        --hero: var(--paper);
+        --hero-ink: var(--ink);
+        --line: var(--ink);
+        --tip: var(--ink);
+        --accent: var(--ink);
+        --button: var(--ink);
+        --button-hover: light-dark(#333333, #d6d6d6);
+        --button-ink: var(--paper);
+    }
+    [data-look="ink"] {
+        a:not(.button) { text-decoration-color: currentColor; }
+        .hero a { color: var(--link); }
+        .posts a:not(:hover), .site-header a:not(:hover) { text-decoration-color: transparent; }
+        .site-header { border-bottom: 1px solid var(--rule); }
+        h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
+        .hero h1 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 1.5rem; }
+        .band > h2 { font-size: 1.5rem; }
+        .app h3 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+        .posts a { font-size: 1.25rem; }
+    }
+    /* Seventeen steps. The ball that crosses them is assets/steps.js. */
+    .steps { width: 100%; height: auto; margin-top: 0.5rem; }
+    .step { fill: none; stroke: var(--ink); stroke-width: 2; }
+    .step.ahead { stroke: light-dark(#c4c4c4, #4d4d4d); }
+    .ball { fill: var(--ink); }
+</style>

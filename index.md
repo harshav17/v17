@@ -9,9 +9,11 @@ home: true
 
 # Harshavardhan Lingampally
 
-I build AI agents and the platforms they run on. At Salesforce, I helped build AgentScript so developers can decide when an agent follows a rule and when it uses its judgment. I also worked on the Agent Primitives SDK for building agents and the managed runtime that runs their sessions.
+I build AI agents and the platforms they run on. I’m also exploring robotics.
 
-Before that, I built distributed workflows for Salesforce Flow. I worked on long-running jobs that had to wake up on schedule, pick up where they left off, and recover from a failure without repeating work that had already succeeded.
+At Salesforce, I helped build AgentScript, which lets developers decide when an agent follows a rule and when it uses its judgment, and the Agent Primitives SDK for building agents. Patents are filed on both. I also worked on the managed runtime for agent sessions and on deep-dive workflows.
+
+Before that, I built distributed Salesforce Flow workflows for jobs that run on schedule, resume where they left off, and recover from failures without repeating completed work.
 
 [Live projects](#live-projects) · [Writing](#writing)
 
@@ -35,32 +37,43 @@ Before that, I built distributed workflows for Salesforce Flow. I worked on long
 <div class="app">
 <div>
 
+### Folio
+
+One library for you and your AI agents. Keep versioned documents and a reading list in sync across ChatGPT and Claude.
+
+<p class="add">
+    <a class="button" href="https://claude.ai/customize/connectors">{% include "icons/claude.svg" %}Add to Claude</a>
+    <a class="button" href="https://chatgpt.com/plugins">{% include "icons/openai.svg" %}Add to ChatGPT</a>
+    <a href="https://folio.v17.in">Open Folio</a>
+</p>
+
+</div>
+
+<ul class="shots" aria-label="Pictures of Folio">
+    <li><a href="{{ '/assets/images/folio/update-a-plan.webp' | versioned }}"><img src="{{ '/assets/images/folio/update-a-plan.webp' | versioned }}" width="960" height="2062" alt="Example chat with Claude. Asked what was worked out with ChatGPT about a balcony garden, Claude finds the plan in Folio. Asked to move the tomatoes to May and add a compost bin, it saves a new version.">Update a plan</a></li>
+    <li><a href="{{ '/assets/images/folio/read-the-plan.webp' | versioned }}"><img src="{{ '/assets/images/folio/read-the-plan.webp' | versioned }}" width="960" height="2062" alt="An example document in Folio, “Balcony garden plan,” with a table of what to plant each month and a list of things to do before spring.">Read it</a></li>
+    <li><a href="{{ '/assets/images/folio/your-library.webp' | versioned }}"><img src="{{ '/assets/images/folio/your-library.webp' | versioned }}" width="960" height="2062" alt="An example Folio library, with a search box above a list of saved documents and links.">See it all</a></li>
+</ul>
+</div>
+
+<div class="app">
+<div>
+
 ### Travel Days
 
 Travel Days is an AI-first app that helps you build and relive your trips. Plan by chatting with Claude, then look back on the places you went and the photos you took. It's free with a Google account.
 
-<a class="button" href="https://claude.ai/directory/connectors/travel-days">Add to Claude</a>
+<p class="add">
+    <a class="button" href="https://claude.ai/directory/connectors/travel-days">{% include "icons/claude.svg" %}Add to Claude</a>
+    <a class="button" href="https://chatgpt.com/plugins">{% include "icons/openai.svg" %}Add to ChatGPT</a>
+</p>
 
 </div>
 
-<section class="carousel" aria-label="Travel Days in Claude">
-    <div class="carousel-controls" hidden>
-        <button type="button" data-slide>Plan a trip</button>
-        <button type="button" data-slide>See it so far</button>
-        <button type="button" class="step" data-step="-1" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="step" data-step="1" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <div class="slides" tabindex="0" role="group" aria-label="Pictures">
-        <figure class="snapshot">
-            <img src="{{ '/assets/images/travel-days/plan-a-trip.webp' | versioned }}" width="960" height="2062" alt="Example chat with Claude. Asked for a week in Japan, Claude saves a trip in Travel Days: Kyoto, then a night at Lake Kawaguchi, then Tokyo. Asked to slow down in Kyoto, it adds a third day there and moves the later stops.">
-            <figcaption>Planning an example trip with Claude.</figcaption>
-        </figure>
-        <figure class="snapshot">
-            <img src="{{ '/assets/images/travel-days/trip-so-far.webp' | versioned }}" width="960" height="2062" alt="Example chat with Claude. Asked “Show me our Japan trip so far,” Claude answers with the Travel Days trip card: Autumn in Japan, November 14 to 20, with photos from three visited stops, Kiyomizu-dera, Lake Kawaguchi, and Shibuya Crossing.">
-            <figcaption>Looking back at an example trip with Claude.</figcaption>
-        </figure>
-    </div>
-</section>
+<ul class="shots" aria-label="Pictures of Travel Days">
+    <li><a href="{{ '/assets/images/travel-days/plan-a-trip.webp' | versioned }}"><img src="{{ '/assets/images/travel-days/plan-a-trip.webp' | versioned }}" width="960" height="2062" alt="Example chat with Claude. Asked for a week in Japan, Claude saves a trip in Travel Days: Kyoto, then a night at Lake Kawaguchi, then Tokyo. Asked to slow down in Kyoto, it adds a third day there and moves the later stops.">Plan a trip</a></li>
+    <li><a href="{{ '/assets/images/travel-days/trip-so-far.webp' | versioned }}"><img src="{{ '/assets/images/travel-days/trip-so-far.webp' | versioned }}" width="960" height="2062" alt="Example chat with Claude. Asked “Show me our Japan trip so far,” Claude answers with the Travel Days trip card: Autumn in Japan, November 14 to 20, with photos from three visited stops, Kiyomizu-dera, Lake Kawaguchi, and Shibuya Crossing.">See it so far</a></li>
+</ul>
 </div>
 </section>
 
@@ -78,4 +91,4 @@ Travel Days is an AI-first app that helps you build and relive your trips. Plan 
 </ul>
 </section>
 
-<script src="{{ '/assets/carousel.js' | versioned }}"></script>
+<script src="{{ '/assets/pictures.js' | versioned }}"></script>

@@ -11,7 +11,7 @@ home: true
 
 I build AI agents and the platforms they run on. I’m also exploring robotics.
 
-At Salesforce, I helped build AgentScript (rules and agent judgment) and the Agent Primitives SDK (agent development), both with patents filed, as well as the managed runtime for agent sessions.
+At Salesforce, I helped build AgentScript (rules and agent judgment) and the Agent Primitives SDK (agent development), both with patents filed, as well as the managed runtime for agent sessions and deep-dive workflows.
 
 Before that, I built distributed Salesforce Flow workflows for jobs that run on schedule, resume where they left off, and recover from failures without repeating completed work.
 
@@ -39,7 +39,7 @@ Before that, I built distributed Salesforce Flow workflows for jobs that run on 
 
 ### Folio
 
-One library for you and your AI agents. Keep shared, versioned documents and a reading list together across ChatGPT and Claude. Currently a private prototype.
+One library for you and your AI agents. Keep versioned documents and a reading list in sync across ChatGPT and Claude. Currently a private prototype.
 
 <a class="button" href="https://folio.v17.in">Open Folio</a>
 

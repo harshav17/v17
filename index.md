@@ -13,6 +13,8 @@ I build AI agents and the platforms they run on. At Salesforce, I helped build A
 
 Before that, I built distributed workflows for Salesforce Flow. I worked on long-running jobs that had to wake up on schedule, pick up where they left off, and recover from a failure without repeating work that had already succeeded.
 
+Outside work, I’m also exploring robotics.
+
 [Live projects](#live-projects) · [Writing](#writing)
 
 </div>

@@ -35,6 +35,18 @@ Before that, I built distributed workflows for Salesforce Flow. I worked on long
 <div class="app">
 <div>
 
+### Folio
+
+One library for you and your AI agents. Keep shared, versioned documents and a reading list together across ChatGPT and Claude. Currently a private prototype.
+
+<a class="button" href="https://folio.v17.in">Open Folio</a>
+
+</div>
+</div>
+
+<div class="app">
+<div>
+
 ### Travel Days
 
 Travel Days is an AI-first app that helps you build and relive your trips. Plan by chatting with Claude, then look back on the places you went and the photos you took. It's free with a Google account.
